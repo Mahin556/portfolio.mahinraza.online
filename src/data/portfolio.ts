@@ -62,7 +62,6 @@ export const PORTFOLIO_CONFIG = {
     email: 'mahinraza556@gmail.com',
     githubUrl: 'https://github.com/Mahin556',
     avatarUrl: 'https://avatars.githubusercontent.com/Mahin556?s=240',
-    availability: 'Open to DevOps, Cloud & Platform Engineering roles',
     location: 'Remote / Worldwide',
   },
 

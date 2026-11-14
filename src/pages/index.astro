@@ -33,17 +33,7 @@ const skillCategories = [
       <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
         <!-- Left Column: Identity, Headline, Bio & CTAs -->
         <div class="lg:col-span-7">
-          <div class="inline-flex flex-wrap items-center gap-2.5">
-            <span class="inline-flex items-center gap-2 rounded-full border border-teal-200/90 dark:border-teal-700/60 bg-teal-50/90 dark:bg-teal-950/60 px-3 py-1 font-mono text-xs font-medium text-teal-800 dark:text-teal-300 shadow-sm">
-              <span class="relative flex h-2 w-2" aria-hidden="true">
-                <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-teal-400 opacity-75"></span>
-                <span class="relative inline-flex h-2 w-2 rounded-full bg-teal-600 dark:bg-teal-400"></span>
-              </span>
-              <span>{PORTFOLIO_CONFIG.person.availability}</span>
-            </span>
-          </div>
-
-          <div class="mt-6 flex items-center gap-4">
+          <div class="flex items-center gap-4">
             <img
               src={PORTFOLIO_CONFIG.person.avatarUrl}
               alt={PORTFOLIO_CONFIG.person.name}

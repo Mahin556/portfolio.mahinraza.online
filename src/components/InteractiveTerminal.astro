@@ -11,10 +11,10 @@ const terminalPayload = {
   name: PORTFOLIO_CONFIG.person.name,
   role: PORTFOLIO_CONFIG.person.role,
   username: PORTFOLIO_CONFIG.person.username,
+  shortBio: PORTFOLIO_CONFIG.person.shortBio,
   email: PORTFOLIO_CONFIG.person.email,
   githubUrl: PORTFOLIO_CONFIG.person.githubUrl,
   blogUrl: PORTFOLIO_CONFIG.blogUrl,
-  availability: PORTFOLIO_CONFIG.person.availability,
   projects: PORTFOLIO_CONFIG.projects.slice(0, 4).map((p) => ({
     title: p.title,
     status: p.status,
@@ -143,7 +143,7 @@ const terminalPayload = {
         appendEntry(
           cmd,
           '<div class="space-y-0.5">' +
-            '<div><span class="text-teal-400">whoami</span>    &mdash; Engineer summary &amp; availability</div>' +
+            '<div><span class="text-teal-400">whoami</span>    &mdash; Engineer profile summary</div>' +
             '<div><span class="text-teal-400">skills</span>    &mdash; Cloud, K8s, IaC &amp; SRE toolset</div>' +
             '<div><span class="text-teal-400">projects</span>  &mdash; Featured infrastructure builds</div>' +
             '<div><span class="text-teal-400">blogs</span>     &mdash; Latest dispatches from blog.mahinraza.online</div>' +
@@ -163,9 +163,9 @@ const terminalPayload = {
             '</span> &middot; <span class="text-teal-400">' +
             escapeHtml(terminalPayload.role) +
             '</span></div>' +
-            '<div class="text-slate-400 mt-0.5">Status: <span class="text-emerald-400">' +
-            escapeHtml(terminalPayload.availability) +
-            '</span></div>'
+            '<div class="text-slate-400 mt-0.5">' +
+            escapeHtml(terminalPayload.shortBio) +
+            '</div>'
         );
         return;
       }
