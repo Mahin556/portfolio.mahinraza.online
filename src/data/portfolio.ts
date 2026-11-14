@@ -5,15 +5,6 @@ export interface SocialLink {
   kind: 'github' | 'blog' | 'email' | 'rss' | 'linkedin' | 'twitter';
 }
 
-export interface EngineeringPillar {
-  id: string;
-  code: string;
-  title: string;
-  summary: string;
-  highlights: string[];
-  tools: string[];
-}
-
 export interface SkillItem {
   name: string;
   category:
@@ -39,20 +30,6 @@ export interface PortfolioProject {
   liveUrl?: string;
   repoUrl?: string;
   articleUrl?: string;
-}
-
-export interface PipelineStage {
-  step: string;
-  stage: string;
-  command: string;
-  detail: string;
-  checks: string[];
-}
-
-export interface EngineeringTenet {
-  title: string;
-  principle: string;
-  description: string;
 }
 
 export interface ExternalBlogPost {
@@ -138,61 +115,6 @@ export const PORTFOLIO_CONFIG = {
       detail: 'Deep dives at blog.mahinraza.online',
     },
   ],
-
-  pillars: [
-    {
-      id: 'cloud-iac',
-      code: '01 // CLOUD & IAC',
-      title: 'Cloud Architecture & Infrastructure as Code',
-      summary:
-        'Provisioning reproducible, version-controlled cloud environments across AWS and GCP with modular Infrastructure as Code, least-privilege IAM, and isolated failure domains.',
-      highlights: [
-        'Modular Terraform / OpenTofu state management with automated plan validation in pull requests',
-        'Multi-AZ VPC networking, private subnets, NAT routing, and security group segmentation',
-        'Immutable VM and container base images with Vagrant, Docker, and cloud-init automation',
-      ],
-      tools: ['AWS', 'Google Cloud', 'Terraform', 'Cloudflare', 'Vagrant', 'IAM'],
-    },
-    {
-      id: 'kubernetes-containers',
-      code: '02 // CONTAINERS & K8S',
-      title: 'Kubernetes & Container Orchestration',
-      summary:
-        'Packaging applications into minimal, hardened containers and operating resilient Kubernetes workloads with safe rollouts, resource governance, and autoscaling.',
-      highlights: [
-        'Multi-stage Docker builds, distroless/non-root runtime images, and vulnerability scanning',
-        'Kubernetes deployments with tuned readiness/startup probes, PodDisruptionBudgets, and HPA',
-        'Declarative cluster add-ons, ingress routing, TLS lifecycle management, and Helm packaging',
-      ],
-      tools: ['Kubernetes', 'Docker', 'Helm', 'Argo CD', 'Ingress NGINX', 'Containerd'],
-    },
-    {
-      id: 'observability-sre',
-      code: '03 // OBSERVABILITY & SRE',
-      title: 'Observability, SLOs & Incident Response',
-      summary:
-        'Building telemetry pipelines that page on real customer impact and deadline risk rather than noisy host spikes—preserving regional visibility and trace context.',
-      highlights: [
-        'Multi-window SLO burn-rate alerting and queue-deadline PromQL rules in Prometheus',
-        'End-to-end distributed tracing instrumentation and sampling policies with OpenTelemetry',
-        'Structured incident command runbooks, regional SLI isolation, and blameless postmortems',
-      ],
-      tools: ['Prometheus', 'Grafana', 'OpenTelemetry', 'PromQL', 'Alertmanager', 'SLOs'],
-    },
-    {
-      id: 'cicd-linux',
-      code: '04 // CI/CD & LINUX',
-      title: 'CI/CD Pipelines, Linux & Systems Automation',
-      summary:
-        'Eliminating repetitive operational toil through automated build/release pipelines, custom CLI scripts, and deep Linux systems & networking troubleshooting.',
-      highlights: [
-        'GitHub Actions workflows for automated testing, static validation, security checks, and edge deploys',
-        'Linux administration, systemd service hardening, process/socket diagnostics, and shell tooling',
-        'Custom engineering automation in Python, Bash, Go, and TypeScript',
-      ],
-      tools: ['Linux', 'GitHub Actions', 'Bash', 'Python', 'Go', 'Networking'],
-    },
-  ] as EngineeringPillar[],
 
   skills: [
     // Cloud & IaC
@@ -342,64 +264,6 @@ export const PORTFOLIO_CONFIG = {
       articleUrl: 'https://blog.mahinraza.online/posts/2026-09-29-small-team-incident-command-roles/',
     },
   ] as PortfolioProject[],
-
-  pipelineStages: [
-    {
-      step: '01',
-      stage: 'Plan & IaC Review',
-      command: 'terraform plan -out=tfplan && tflint',
-      detail: 'Declarative network, IAM, and cluster changes peer-reviewed in Git before touching cloud APIs.',
-      checks: ['State drift detection', 'Least-privilege IAM diff', 'Module version pinning'],
-    },
-    {
-      step: '02',
-      stage: 'CI Build & Policy Gate',
-      command: 'docker buildx build --target=runtime .',
-      detail: 'Automated GitHub Actions pipelines run tests, linters, and build minimal non-root container artifacts.',
-      checks: ['Multi-stage distroless build', 'Config & schema validation', 'Immutable SHA tagging'],
-    },
-    {
-      step: '03',
-      stage: 'Progressive K8s Rollout',
-      command: 'kubectl rollout status deploy/api -n prod',
-      detail: 'Zero-downtime deployments guarded by startup/readiness probes, resource quotas, and disruption budgets.',
-      checks: ['Startup & readiness gates', 'Pod anti-affinity across AZs', 'Automated rollback on failure'],
-    },
-    {
-      step: '04',
-      stage: 'SLOs & Telemetry Loop',
-      command: 'promtool check rules alerts/slo_burn.yml',
-      detail: 'OpenTelemetry traces and Prometheus regional SLIs continuously verify user experience after release.',
-      checks: ['Per-region SLI boundaries', 'Burn-rate & deadline alerts', 'Actionable incident runbooks'],
-    },
-  ] as PipelineStage[],
-
-  tenets: [
-    {
-      title: 'Alert on Customer Impact, Not Raw Noise',
-      principle: 'observability.symptom_based = true',
-      description:
-        'CPU spikes and batch queue bursts are context, not automatically incidents. Page on SLO burn rates, deadline risk, and stalled progress.',
-    },
-    {
-      title: 'Preserve Failure-Domain Boundaries',
-      principle: 'sli.aggregation != "global_only"',
-      description:
-        'Global averages conceal single-AZ or low-volume regional blackholes. Track health per independent failure domain with missing-series guards.',
-    },
-    {
-      title: 'Everything Reproducible from Git',
-      principle: 'infra.source_of_truth = "git"',
-      description:
-        'Servers, cluster manifests, alert rules, and documentation belong in version control so environments can be rebuilt deterministically.',
-    },
-    {
-      title: 'Automate Repetitive Operational Toil',
-      principle: 'ops.manual_steps -> 0',
-      description:
-        'If a task has to be executed manually more than twice, turn it into an idempotent script, CI workflow, or self-validating tool.',
-    },
-  ] as EngineeringTenet[],
 };
 
 export const FALLBACK_BLOG_POSTS: ExternalBlogPost[] = [

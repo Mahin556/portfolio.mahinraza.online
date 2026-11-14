@@ -52,19 +52,21 @@ const currentYear = new Date().getUTCFullYear();
         </div>
       </div>
 
-      <!-- Engineering Domains -->
+      <!-- Featured Projects -->
       <div class="md:col-span-4">
         <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-teal-400">
-          // Focus Domains
+          // Featured Projects
         </h3>
         <ul class="mt-4 space-y-2.5">
-          {PORTFOLIO_CONFIG.pillars.map((pillar) => (
+          {PORTFOLIO_CONFIG.projects.slice(0, 4).map((project) => (
             <li>
               <a
-                href={`/#${pillar.id}`}
-                class="text-sm text-slate-400 hover:text-white transition-colors"
+                href={project.liveUrl || project.articleUrl || '/projects/'}
+                target={project.liveUrl || project.articleUrl ? '_blank' : undefined}
+                rel={project.liveUrl || project.articleUrl ? 'noopener noreferrer' : undefined}
+                class="text-sm text-slate-400 hover:text-white transition-colors line-clamp-1"
               >
-                {pillar.title}
+                {project.title}
               </a>
             </li>
           ))}
