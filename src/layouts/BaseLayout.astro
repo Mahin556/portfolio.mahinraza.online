@@ -1,0 +1,190 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import CommandPalette from '../components/CommandPalette.astro';
+import { PORTFOLIO_CONFIG } from '../data/portfolio';
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogImage?: string;
+  canonicalPath?: string;
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description = `${PORTFOLIO_CONFIG.person.shortBio}`,
+  ogImage = PORTFOLIO_CONFIG.defaultOgImage,
+  canonicalPath,
+  noindex = false,
+} = Astro.props;
+
+const pageTitle = title
+  ? `${title} | ${PORTFOLIO_CONFIG.person.name}`
+  : `${PORTFOLIO_CONFIG.person.name} — ${PORTFOLIO_CONFIG.person.role}`;
+
+const canonicalUrl = new URL(
+  canonicalPath ?? Astro.url.pathname,
+  PORTFOLIO_CONFIG.siteUrl
+).toString();
+
+const absoluteOgImage = ogImage.startsWith('http')
+  ? ogImage
+  : new URL(ogImage, PORTFOLIO_CONFIG.siteUrl).toString();
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  url: canonicalUrl,
+  name: pageTitle,
+  description,
+  mainEntity: {
+    '@type': 'Person',
+    name: PORTFOLIO_CONFIG.person.name,
+    alternateName: PORTFOLIO_CONFIG.person.username,
+    jobTitle: PORTFOLIO_CONFIG.person.role,
+    description: PORTFOLIO_CONFIG.person.shortBio,
+    url: PORTFOLIO_CONFIG.siteUrl,
+    image: PORTFOLIO_CONFIG.person.avatarUrl,
+    email: `mailto:${PORTFOLIO_CONFIG.person.email}`,
+    sameAs: [
+      PORTFOLIO_CONFIG.person.githubUrl,
+      PORTFOLIO_CONFIG.blogUrl,
+    ],
+    knowsAbout: [
+      'DevOps',
+      'Cloud Engineering',
+      'Kubernetes',
+      'Docker',
+      'Linux',
+      'Terraform',
+      'Infrastructure as Code',
+      'Prometheus',
+      'OpenTelemetry',
+      'Site Reliability Engineering',
+      'AWS',
+      'CI/CD',
+    ],
+  },
+};
+---
+
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" id="meta-theme-color" content="#0b1120" />
+
+    <!-- Prevent flash of wrong theme before first paint (defaults to dark) -->
+    <script is:inline>
+      (function () {
+        try {
+          const saved =
+            localStorage.getItem('portfolio-theme') ||
+            localStorage.getItem('blog-theme');
+          const theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
+          const isDark = theme === 'dark';
+          document.documentElement.classList.toggle('dark', isDark);
+          document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+          const meta = document.getElementById('meta-theme-color');
+          if (meta) meta.setAttribute('content', isDark ? '#0b1120' : '#0f766e');
+        } catch (_) {}
+      })();
+    </script>
+
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={PORTFOLIO_CONFIG.person.name} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={`${PORTFOLIO_CONFIG.person.name} — Engineering Blog RSS`}
+      href={`${PORTFOLIO_CONFIG.blogUrl}/rss.xml`}
+    />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <!-- Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://avatars.githubusercontent.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- OpenGraph Metadata -->
+    <meta property="og:site_name" content={`${PORTFOLIO_CONFIG.person.name} — ${PORTFOLIO_CONFIG.person.role}`} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={absoluteOgImage} />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="720" />
+
+    <!-- Twitter Card Metadata -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:url" content={canonicalUrl} />
+    <meta name="twitter:image" content={absoluteOgImage} />
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+  </head>
+  <body class="min-h-screen flex flex-col bg-[#f8fafc] text-slate-900 dark:bg-[#0b1120] dark:text-slate-100 antialiased selection:bg-teal-100 selection:text-teal-950 dark:selection:bg-teal-500/30 dark:selection:text-teal-100 transition-colors duration-200">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-teal-600 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg"
+    >
+      Skip to main content
+    </a>
+
+    <Header />
+
+    <main id="main-content" class="flex-1">
+      <slot />
+    </main>
+
+    <Footer />
+    <CommandPalette />
+
+    <button
+      type="button"
+      id="back-to-top"
+      class="back-to-top"
+      aria-label="Scroll back to top"
+    >
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+      </svg>
+    </button>
+
+    <script is:inline>
+      (function () {
+        const backToTopBtn = document.getElementById('back-to-top');
+        if (!backToTopBtn) return;
+
+        function onScroll() {
+          const scrollTop = window.scrollY || document.documentElement.scrollTop;
+          backToTopBtn.classList.toggle('visible', scrollTop > 480);
+        }
+
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+
+        backToTopBtn.addEventListener('click', function () {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      })();
+    </script>
+  </body>
+</html>

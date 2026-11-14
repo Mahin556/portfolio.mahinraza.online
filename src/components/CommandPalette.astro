@@ -1,0 +1,256 @@
+---
+import { PORTFOLIO_CONFIG, FALLBACK_BLOG_POSTS } from '../data/portfolio';
+
+const paletteItems = [
+  {
+    group: 'Navigation',
+    title: 'Engineering Domains & Focus',
+    subtitle: 'Cloud, Kubernetes, Observability & Linux Automation',
+    href: '/#about',
+    external: false,
+  },
+  {
+    group: 'Navigation',
+    title: 'Tech Stack & Tooling Matrix',
+    subtitle: 'Filterable Cloud, IaC, K8s, SRE & Scripting tools',
+    href: '/#stack',
+    external: false,
+  },
+  {
+    group: 'Navigation',
+    title: 'All Projects & Infrastructure Blueprints',
+    subtitle: 'Browse hands-on DevOps & SRE projects',
+    href: '/projects/',
+    external: false,
+  },
+  {
+    group: 'Navigation',
+    title: 'Delivery & Reliability Workflow',
+    subtitle: 'IaC -> CI Policy -> K8s Rollout -> SLO Telemetry',
+    href: '/#architecture',
+    external: false,
+  },
+  {
+    group: 'Navigation',
+    title: 'Contact & Direct Links',
+    subtitle: `${PORTFOLIO_CONFIG.person.email} · @${PORTFOLIO_CONFIG.person.username}`,
+    href: '/#contact',
+    external: false,
+  },
+  ...PORTFOLIO_CONFIG.projects.map((p) => ({
+    group: 'Projects',
+    title: p.title,
+    subtitle: `${p.category} · ${p.stack.slice(0, 4).join(', ')}`,
+    href: p.liveUrl || p.articleUrl || '/projects/',
+    external: Boolean(p.liveUrl || p.articleUrl),
+  })),
+  ...FALLBACK_BLOG_POSTS.map((b) => ({
+    group: 'Engineering Blog',
+    title: b.title,
+    subtitle: `${b.category} · ${b.readingTimeText}`,
+    href: `${PORTFOLIO_CONFIG.blogUrl}/posts/${b.slug}/`,
+    external: true,
+  })),
+  {
+    group: 'External',
+    title: 'Visit Engineering Blog (blog.mahinraza.online)',
+    subtitle: 'All DevOps, Cloud & SRE deep dives',
+    href: PORTFOLIO_CONFIG.blogUrl,
+    external: true,
+  },
+  {
+    group: 'External',
+    title: `GitHub Profile (@${PORTFOLIO_CONFIG.person.username})`,
+    subtitle: PORTFOLIO_CONFIG.person.githubUrl,
+    href: PORTFOLIO_CONFIG.person.githubUrl,
+    external: true,
+  },
+];
+---
+
+<div
+  id="command-palette"
+  class="fixed inset-0 z-50 hidden items-start justify-center bg-slate-950/65 p-4 pt-[10vh] backdrop-blur-sm"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Quick navigation and search"
+>
+  <div class="w-full max-w-2xl overflow-hidden rounded-xl border border-slate-200 dark:border-slate-700/90 bg-white dark:bg-slate-900 shadow-2xl">
+    <!-- Input Bar -->
+    <div class="flex items-center gap-3 border-b border-slate-200 dark:border-slate-800 px-4 py-3.5">
+      <svg class="h-5 w-5 shrink-0 text-teal-600 dark:text-teal-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
+      </svg>
+      <input
+        id="palette-input"
+        type="text"
+        placeholder="Jump to section, project, skill, or blog post..."
+        class="w-full bg-transparent text-sm sm:text-base text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none"
+        autocomplete="off"
+      />
+      <button
+        type="button"
+        id="palette-close"
+        class="rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2 py-0.5 font-mono text-[11px] text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
+      >
+        ESC
+      </button>
+    </div>
+
+    <!-- Quick Action Buttons -->
+    <div class="flex flex-wrap items-center gap-2 border-b border-slate-100 dark:border-slate-800/80 bg-slate-50/70 dark:bg-slate-950/50 px-4 py-2 text-xs">
+      <button
+        type="button"
+        id="palette-toggle-theme"
+        class="inline-flex items-center gap-1.5 rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-2.5 py-1 font-mono text-[11px] text-slate-700 dark:text-slate-300 hover:border-teal-400 dark:hover:border-teal-500/60 hover:text-teal-700 dark:hover:text-teal-300 transition-colors"
+      >
+        <span>Toggle Theme</span>
+      </button>
+      <button
+        type="button"
+        id="palette-copy-email"
+        data-email={PORTFOLIO_CONFIG.person.email}
+        class="inline-flex items-center gap-1.5 rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-2.5 py-1 font-mono text-[11px] text-slate-700 dark:text-slate-300 hover:border-teal-400 dark:hover:border-teal-500/60 hover:text-teal-700 dark:hover:text-teal-300 transition-colors"
+      >
+        <span>Copy Email</span>
+      </button>
+    </div>
+
+    <!-- Results -->
+    <div id="palette-results" class="max-h-[55vh] overflow-y-auto p-2 space-y-1">
+      {paletteItems.map((item) => (
+        <a
+          href={item.href}
+          target={item.external ? '_blank' : undefined}
+          rel={item.external ? 'noopener noreferrer' : undefined}
+          data-palette-item
+          data-query={`${item.group} ${item.title} ${item.subtitle}`.toLowerCase()}
+          class="flex items-center justify-between gap-4 rounded-lg px-3 py-2.5 hover:bg-teal-50/80 dark:hover:bg-slate-800/90 transition-colors group"
+        >
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <span class="rounded bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-teal-700 dark:text-teal-400">
+                {item.group}
+              </span>
+              <span class="truncate text-sm font-semibold text-slate-900 dark:text-slate-100 group-hover:text-teal-700 dark:group-hover:text-teal-300">
+                {item.title}
+              </span>
+            </div>
+            <p class="mt-0.5 truncate text-xs text-slate-500 dark:text-slate-400">
+              {item.subtitle}
+            </p>
+          </div>
+          <span class="shrink-0 font-mono text-xs text-slate-400 group-hover:text-teal-600 dark:group-hover:text-teal-400">
+            {item.external ? '↗' : '→'}
+          </span>
+        </a>
+      ))}
+      <div id="palette-empty" class="hidden py-10 text-center text-sm text-slate-500 dark:text-slate-400">
+        No matching commands, projects, or blog posts found.
+      </div>
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    const modal = document.getElementById('command-palette');
+    const input = document.getElementById('palette-input');
+    const closeBtn = document.getElementById('palette-close');
+    const emptyEl = document.getElementById('palette-empty');
+    const themeBtn = document.getElementById('palette-toggle-theme');
+    const copyEmailBtn = document.getElementById('palette-copy-email');
+    const items = Array.from(document.querySelectorAll('[data-palette-item]'));
+
+    if (!modal || !input) return;
+
+    function openPalette() {
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      input.value = '';
+      filterItems('');
+      setTimeout(() => input.focus(), 20);
+    }
+
+    function closePalette() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function filterItems(query) {
+      const q = query.trim().toLowerCase();
+      let visibleCount = 0;
+      items.forEach((el) => {
+        const hay = el.getAttribute('data-query') || '';
+        const match = !q || hay.includes(q);
+        el.classList.toggle('hidden', !match);
+        if (match) visibleCount++;
+      });
+      if (emptyEl) emptyEl.classList.toggle('hidden', visibleCount > 0);
+    }
+
+    document.querySelectorAll('[data-open-palette]').forEach((btn) => {
+      btn.addEventListener('click', openPalette);
+    });
+
+    if (closeBtn) closeBtn.addEventListener('click', closePalette);
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closePalette();
+    });
+
+    items.forEach((el) => {
+      el.addEventListener('click', () => {
+        closePalette();
+      });
+    });
+
+    input.addEventListener('input', () => {
+      filterItems(input.value);
+    });
+
+    if (themeBtn) {
+      themeBtn.addEventListener('click', () => {
+        if (window.__togglePortfolioTheme) window.__togglePortfolioTheme();
+      });
+    }
+
+    if (copyEmailBtn) {
+      copyEmailBtn.addEventListener('click', async () => {
+        const email = copyEmailBtn.getAttribute('data-email') || '';
+        const span = copyEmailBtn.querySelector('span');
+        try {
+          await navigator.clipboard.writeText(email);
+          if (span) span.textContent = 'Copied email!';
+          setTimeout(() => {
+            if (span) span.textContent = 'Copy Email';
+          }, 1800);
+        } catch (_) {}
+      });
+    }
+
+    document.addEventListener('keydown', (e) => {
+      const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+      const isEditable = tag === 'input' || tag === 'textarea' || (e.target && e.target.isContentEditable);
+
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (modal.classList.contains('hidden')) openPalette();
+        else closePalette();
+        return;
+      }
+
+      if (e.key === '/' && !isEditable && modal.classList.contains('hidden')) {
+        e.preventDefault();
+        openPalette();
+        return;
+      }
+
+      if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+        closePalette();
+      }
+    });
+  })();
+</script>

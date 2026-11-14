@@ -1,0 +1,286 @@
+---
+import { PORTFOLIO_CONFIG, type ExternalBlogPost } from '../data/portfolio';
+
+interface Props {
+  latestBlogs: ExternalBlogPost[];
+}
+
+const { latestBlogs } = Astro.props;
+
+const terminalPayload = {
+  name: PORTFOLIO_CONFIG.person.name,
+  role: PORTFOLIO_CONFIG.person.role,
+  username: PORTFOLIO_CONFIG.person.username,
+  email: PORTFOLIO_CONFIG.person.email,
+  githubUrl: PORTFOLIO_CONFIG.person.githubUrl,
+  blogUrl: PORTFOLIO_CONFIG.blogUrl,
+  availability: PORTFOLIO_CONFIG.person.availability,
+  projects: PORTFOLIO_CONFIG.projects.slice(0, 4).map((p) => ({
+    title: p.title,
+    status: p.status,
+    category: p.category,
+  })),
+  blogs: latestBlogs.slice(0, 3).map((b) => ({
+    title: b.title,
+    slug: b.slug,
+  })),
+};
+---
+
+<div class="rounded-xl border border-slate-200/90 dark:border-slate-800 bg-slate-950 text-slate-200 shadow-lg dark:shadow-[0_16px_40px_rgba(2,6,23,0.65)] overflow-hidden">
+  <!-- Terminal Window Bar -->
+  <div class="flex items-center justify-between border-b border-slate-800 bg-slate-900/95 px-4 py-2.5">
+    <div class="flex items-center gap-1.5" aria-hidden="true">
+      <span class="h-2.5 w-2.5 rounded-full bg-rose-500/80"></span>
+      <span class="h-2.5 w-2.5 rounded-full bg-amber-400/80"></span>
+      <span class="h-2.5 w-2.5 rounded-full bg-teal-400"></span>
+    </div>
+    <div class="flex items-center gap-2 font-mono text-[11px] text-slate-400">
+      <span>mahin@cloud-node:~/portfolio</span>
+      <span class="hidden sm:inline-block rounded bg-teal-500/15 px-1.5 py-0.5 text-[10px] text-teal-300 border border-teal-500/30">
+        zsh
+      </span>
+    </div>
+  </div>
+
+  <!-- Quick Preset Command Chips -->
+  <div class="flex flex-wrap items-center gap-1.5 border-b border-slate-800/80 bg-slate-900/50 px-4 py-2">
+    <span class="font-mono text-[10px] uppercase tracking-wider text-slate-500 mr-1">Run:</span>
+    {['whoami', 'skills', 'projects', 'blogs', 'contact', 'help', 'clear'].map((cmd) => (
+      <button
+        type="button"
+        data-term-cmd={cmd}
+        class="rounded border border-slate-800 bg-slate-900 px-2 py-0.5 font-mono text-[11px] text-slate-300 hover:border-teal-500/50 hover:bg-teal-950/50 hover:text-teal-300 transition-colors"
+      >
+        {cmd}
+      </button>
+    ))}
+  </div>
+
+  <!-- Terminal Output Body -->
+  <div
+    id="hero-terminal-output"
+    class="terminal-scroll h-[305px] sm:h-[325px] overflow-y-auto px-4 py-3.5 font-mono text-xs leading-relaxed space-y-2.5"
+    aria-live="polite"
+  >
+    <div>
+      <div class="text-slate-400">
+        <span class="text-teal-400 font-semibold">mahin@cloud-node</span>:<span class="text-cyan-400">~</span>$ cat whoami.yaml
+      </div>
+      <pre class="mt-1.5 whitespace-pre-wrap text-[11.5px] leading-relaxed text-slate-300"><span class="text-teal-400">apiVersion:</span> engineer.mahinraza.online/v1
+<span class="text-teal-400">kind:</span> CloudDevOpsProfile
+<span class="text-teal-400">metadata:</span>
+  <span class="text-cyan-300">name:</span> Mahin Raza (@Mahin556)
+  <span class="text-cyan-300">role:</span> DevOps &amp; Cloud Engineer
+<span class="text-teal-400">spec:</span>
+  <span class="text-cyan-300">platforms:</span> [AWS, GCP, Linux, Kubernetes, Docker]
+  <span class="text-cyan-300">automation:</span> [Terraform, GitHub Actions, Helm, Bash, Python, Go]
+  <span class="text-cyan-300">reliability:</span> [Prometheus, Grafana, OpenTelemetry, SLOs]
+  <span class="text-cyan-300">blog:</span> https://blog.mahinraza.online
+<span class="text-teal-400">status:</span>
+  <span class="text-emerald-400">ready:</span> true  <span class="text-slate-500"># Type 'help' or click a command above</span></pre>
+    </div>
+  </div>
+
+  <!-- Interactive Prompt Input -->
+  <form
+    id="hero-terminal-form"
+    class="flex items-center gap-2 border-t border-slate-800/90 bg-slate-900/70 px-4 py-2.5 font-mono text-xs"
+    autocomplete="off"
+  >
+    <label for="hero-terminal-input" class="shrink-0 text-slate-400 select-none">
+      <span class="text-teal-400 font-semibold">mahin</span>:<span class="text-cyan-400">~</span>$
+    </label>
+    <input
+      id="hero-terminal-input"
+      type="text"
+      placeholder="type 'help', 'skills', 'projects', 'blogs'..."
+      class="w-full bg-transparent text-slate-100 placeholder:text-slate-600 focus:outline-none font-mono text-xs"
+      spellcheck="false"
+    />
+  </form>
+</div>
+
+<script is:inline define:vars={{ terminalPayload }}>
+  (function () {
+    const outputEl = document.getElementById('hero-terminal-output');
+    const formEl = document.getElementById('hero-terminal-form');
+    const inputEl = document.getElementById('hero-terminal-input');
+    if (!outputEl || !formEl || !inputEl) return;
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function appendEntry(cmd, htmlResponse) {
+      const block = document.createElement('div');
+      block.innerHTML =
+        '<div class="text-slate-400"><span class="text-teal-400 font-semibold">mahin@cloud-node</span>:<span class="text-cyan-400">~</span>$ ' +
+        escapeHtml(cmd) +
+        '</div>' +
+        '<div class="mt-1 text-[11.5px] text-slate-300 leading-relaxed">' +
+        htmlResponse +
+        '</div>';
+      outputEl.appendChild(block);
+      outputEl.scrollTop = outputEl.scrollHeight;
+    }
+
+    function executeCommand(raw) {
+      const cmd = raw.trim();
+      if (!cmd) return;
+      const lower = cmd.toLowerCase();
+
+      if (lower === 'clear' || lower === 'cls') {
+        outputEl.innerHTML = '';
+        return;
+      }
+
+      if (lower === 'help') {
+        appendEntry(
+          cmd,
+          '<div class="space-y-0.5">' +
+            '<div><span class="text-teal-400">whoami</span>    &mdash; Engineer summary &amp; availability</div>' +
+            '<div><span class="text-teal-400">skills</span>    &mdash; Cloud, K8s, IaC &amp; SRE toolset</div>' +
+            '<div><span class="text-teal-400">projects</span>  &mdash; Featured infrastructure builds</div>' +
+            '<div><span class="text-teal-400">blogs</span>     &mdash; Latest dispatches from blog.mahinraza.online</div>' +
+            '<div><span class="text-teal-400">contact</span>   &mdash; Email, GitHub &amp; links</div>' +
+            '<div><span class="text-teal-400">theme</span>     &mdash; Toggle dark / light mode</div>' +
+            '<div><span class="text-teal-400">clear</span>     &mdash; Clear terminal buffer</div>' +
+          '</div>'
+        );
+        return;
+      }
+
+      if (lower === 'whoami' || lower === 'cat whoami.yaml') {
+        appendEntry(
+          cmd,
+          '<div><span class="text-white font-semibold">' +
+            escapeHtml(terminalPayload.name) +
+            '</span> &middot; <span class="text-teal-400">' +
+            escapeHtml(terminalPayload.role) +
+            '</span></div>' +
+            '<div class="text-slate-400 mt-0.5">Status: <span class="text-emerald-400">' +
+            escapeHtml(terminalPayload.availability) +
+            '</span></div>'
+        );
+        return;
+      }
+
+      if (lower === 'skills' || lower === 'kubectl get skills') {
+        appendEntry(
+          cmd,
+          '<pre class="whitespace-pre-wrap text-[11px]"><span class="text-slate-400">DOMAIN          STACK                                     STATE</span>\n' +
+            '<span class="text-teal-300">cloud-iac</span>       AWS, GCP, Terraform, Cloudflare, Vagrant  <span class="text-emerald-400">Ready</span>\n' +
+            '<span class="text-teal-300">containers</span>      Kubernetes, Docker, Helm, Argo CD         <span class="text-emerald-400">Ready</span>\n' +
+            '<span class="text-teal-300">observability</span>   Prometheus, Grafana, OpenTelemetry, SLOs  <span class="text-emerald-400">Ready</span>\n' +
+            '<span class="text-teal-300">automation</span>      GitHub Actions, Linux, Bash, Python, Go   <span class="text-emerald-400">Ready</span></pre>'
+        );
+        return;
+      }
+
+      if (lower === 'projects' || lower === 'ls projects') {
+        const rows = terminalPayload.projects
+          .map(function (p, idx) {
+            return (
+              '<div><span class="text-teal-400">[' +
+              (idx + 1) +
+              ']</span> <span class="text-slate-100">' +
+              escapeHtml(p.title) +
+              '</span> <span class="text-slate-500">(' +
+              escapeHtml(p.category) +
+              ')</span></div>'
+            );
+          })
+          .join('');
+        appendEntry(
+          cmd,
+          '<div class="space-y-1">' +
+            rows +
+            '<div class="pt-1"><a href="/projects/" class="text-cyan-400 underline hover:text-cyan-300">&rarr; Open full /projects/ catalog</a></div></div>'
+        );
+        return;
+      }
+
+      if (lower === 'blogs' || lower === 'blog') {
+        const rows = terminalPayload.blogs
+          .map(function (b) {
+            return (
+              '<div>&bull; <a href="' +
+              escapeHtml(terminalPayload.blogUrl + '/posts/' + b.slug + '/') +
+              '" target="_blank" rel="noopener noreferrer" class="text-teal-300 hover:underline">' +
+              escapeHtml(b.title) +
+              '</a></div>'
+            );
+          })
+          .join('');
+        appendEntry(cmd, '<div class="space-y-1">' + rows + '</div>');
+        return;
+      }
+
+      if (lower === 'contact') {
+        appendEntry(
+          cmd,
+          '<div class="space-y-0.5">' +
+            '<div>Email  : <a href="mailto:' +
+            escapeHtml(terminalPayload.email) +
+            '" class="text-teal-300 hover:underline">' +
+            escapeHtml(terminalPayload.email) +
+            '</a></div>' +
+            '<div>GitHub : <a href="' +
+            escapeHtml(terminalPayload.githubUrl) +
+            '" target="_blank" rel="noopener noreferrer" class="text-teal-300 hover:underline">' +
+            escapeHtml(terminalPayload.githubUrl) +
+            '</a></div>' +
+            '<div>Blog   : <a href="' +
+            escapeHtml(terminalPayload.blogUrl) +
+            '" target="_blank" rel="noopener noreferrer" class="text-teal-300 hover:underline">' +
+            escapeHtml(terminalPayload.blogUrl) +
+            '</a></div>' +
+          '</div>'
+        );
+        return;
+      }
+
+      if (lower === 'theme') {
+        const next = window.__togglePortfolioTheme ? window.__togglePortfolioTheme() : 'toggled';
+        appendEntry(cmd, 'Switched UI color scheme to <span class="text-teal-400 font-semibold">' + escapeHtml(next) + '</span>.');
+        return;
+      }
+
+      if (lower === 'uname -a' || lower === 'uname') {
+        appendEntry(cmd, 'Linux cloud-node 6.8.0-edge #1 SMP PREEMPT_DYNAMIC x86_64 GNU/Linux');
+        return;
+      }
+
+      if (lower === 'uptime') {
+        appendEntry(cmd, 'up 99.98% SLO target, 0 unacknowledged pages, load average: 0.08, 0.11, 0.09');
+        return;
+      }
+
+      appendEntry(
+        cmd,
+        '<span class="text-rose-400">zsh: command not found: ' +
+          escapeHtml(cmd) +
+          '</span> &mdash; type <span class="text-teal-400">help</span> for available commands.'
+      );
+    }
+
+    formEl.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const val = inputEl.value;
+      inputEl.value = '';
+      executeCommand(val);
+    });
+
+    document.querySelectorAll('[data-term-cmd]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const cmd = btn.getAttribute('data-term-cmd') || '';
+        executeCommand(cmd);
+      });
+    });
+  })();
+</script>
