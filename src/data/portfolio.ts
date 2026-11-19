@@ -160,20 +160,20 @@ export const PORTFOLIO_CONFIG = {
 
   projects: [
     {
-      slug: 'engineering-blog-syndication-platform',
-      title: 'Zero-Database Engineering Blog & GitOps Syndication Pipeline',
-      tagline: 'Static Astro platform on Cloudflare Pages with automated validation & multi-platform cross-posting.',
+      slug: 'engineering-blog-platform',
+      title: 'Zero-Database Engineering Blog & GitOps Publishing Pipeline',
+      tagline: 'Static Astro platform on Cloudflare Pages with automated CI validation, search indexing, and OpenGraph cards.',
       description:
-        'Architected a Git-driven engineering publication platform (blog.mahinraza.online) with zero runtime database dependencies. Markdown commits trigger CI validation, automated OpenGraph social card generation, client-side search indexing, and opt-in cross-posting to DEV and Hashnode with canonical SEO protection.',
+        'Architected a Git-driven engineering publication platform (blog.mahinraza.online) with zero runtime database dependencies. Markdown commits trigger CI validation, automated OpenGraph social card generation, instant client-side search indexing, and GitHub Discussions comments.',
       category: 'Platform & Automation',
       status: 'Production',
       featured: true,
       architectureHighlights: [
         'Automated Markdown & frontmatter linter (validate-blogs.ts) enforcing metadata, code fence languages, and asset integrity in GitHub Actions',
-        'Idempotent DEV.to and Hashnode API publishers that rewrite relative asset paths to canonical edge URLs',
+        'Build-time Shiki syntax highlighting, automatic Table of Contents generation, and Git commit modification tracking',
         'Sub-50ms edge delivery on Cloudflare Pages with immutable asset caching and strict security headers',
       ],
-      stack: ['Astro', 'TypeScript', 'GitHub Actions', 'Cloudflare Pages', 'Tailwind CSS', 'REST / GraphQL APIs'],
+      stack: ['Astro', 'TypeScript', 'GitHub Actions', 'Cloudflare Pages', 'Tailwind CSS'],
       liveUrl: 'https://blog.mahinraza.online',
       repoUrl: 'https://github.com/Mahin556/blog.mahinraza.online',
     },
