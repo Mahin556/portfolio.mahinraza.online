@@ -32,10 +32,11 @@ All profile details, primary links, terminal projects, and fallback blog entries
 │   └── ci.yml                       # Automated Astro build verification on push/PR
 ├── public/
 │   ├── favicon.svg                  # Brand terminal icon (>_ )
+│   ├── gpg.txt                      # Public OpenPGP key block
 │   ├── og-default.png               # 1280x720 OpenGraph preview card
 │   ├── robots.txt                   # Crawler rules + sitemap pointer
 │   ├── _headers                     # Cloudflare Pages security & cache headers
-│   └── _redirects                   # Convenience redirects (/projects, /blog, /github)
+│   └── _redirects                   # Convenience redirects (/projects, /blog, /github, /gpg)
 ├── src/
 │   ├── components/
 │   │   └── InteractiveTerminal.astro# Interactive zsh shell

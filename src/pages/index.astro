@@ -37,7 +37,7 @@ const latestBlogs = await loadLatestBlogs(3);
           </header>
 
           <!-- Bold Vertical Link Stack with Slide + Arrow Hover -->
-          <nav class="mt-9 sm:mt-11" aria-label="Primary links">
+          <nav class="mt-8 sm:mt-10" aria-label="Primary links">
             {PORTFOLIO_CONFIG.links.map((item) => (
               <a
                 href={item.url}
@@ -45,7 +45,7 @@ const latestBlogs = await loadLatestBlogs(3);
                 rel={item.external ? 'noopener noreferrer' : undefined}
                 class="nawaz-link text-slate-900 dark:text-white hover:text-teal-700 dark:hover:text-teal-400 focus:outline-none focus-visible:text-teal-700 dark:focus-visible:text-teal-400"
               >
-                <span class="nawaz-link-inner font-display text-[1.75rem] sm:text-[2rem] font-bold leading-[1.78] tracking-tight">
+                <span class="nawaz-link-inner font-display text-[1.7rem] sm:text-[1.95rem] font-bold leading-[1.72] tracking-tight">
                   <span>{item.label}</span>
 
                   <!-- Desktop Hover Arrow -->
@@ -70,19 +70,18 @@ const latestBlogs = await loadLatestBlogs(3);
             ))}
           </nav>
 
-          <!-- Minimalist Reach-Out Note -->
-          <div class="mt-9 sm:mt-11 max-w-md space-y-2 text-[13.5px] sm:text-sm leading-relaxed text-slate-500 dark:text-slate-400">
+          <!-- Minimalist Reach-Out Note & GPG Fingerprint (matching nawazdhandala.com) -->
+          <div class="mt-8 sm:mt-10 max-w-lg space-y-2.5 text-[13px] sm:text-[13.5px] leading-relaxed text-slate-600 dark:text-slate-400">
             <p>
-              {PORTFOLIO_CONFIG.person.contactNote}
+              {PORTFOLIO_CONFIG.person.contactNoteLine1}
+              <br />
+              {PORTFOLIO_CONFIG.person.contactNoteLine2}
             </p>
-            <p class="font-mono text-xs text-slate-400 dark:text-slate-500">
-              Email:{' '}
-              <a
-                href={`mailto:${PORTFOLIO_CONFIG.person.email}`}
-                class="text-teal-700 dark:text-teal-400 hover:underline underline-offset-2"
-              >
-                {PORTFOLIO_CONFIG.person.email}
-              </a>
+            <p class="font-mono text-[11.5px] sm:text-xs text-slate-500 dark:text-slate-400">
+              GPG Fingerprint:{' '}
+              <span class="text-teal-700 dark:text-teal-400 select-all">
+                {PORTFOLIO_CONFIG.person.gpgFingerprint}
+              </span>
             </p>
           </div>
         </div>

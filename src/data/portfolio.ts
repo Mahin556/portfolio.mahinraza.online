@@ -40,14 +40,19 @@ export const PORTFOLIO_CONFIG = {
       "I'm a DevOps and Cloud Engineer who enjoys working with Linux, Kubernetes, and cloud technologies. I like building things, automating repetitive tasks, exploring new tools, and solving infrastructure problems.",
     email: 'mahinraza556@gmail.com',
     githubUrl: 'https://github.com/Mahin556',
+    linkedinUrl: 'https://www.linkedin.com/in/mahinraza/',
+    twitterUrl: 'https://x.com/Mahin556',
+    gpgKeyUrl: '/gpg.txt',
+    gpgFingerprint: 'A48D B491 89E7 0C4E 05D0  5B47 7F87 3ADD 759B B34F',
     avatarUrl: 'https://avatars.githubusercontent.com/Mahin556?s=240',
-    contactNote:
-      'The best way to reach out to me is by email. Feel free to drop a note anytime regarding DevOps, Cloud Engineering, Kubernetes, or Site Reliability.',
+    contactNoteLine1:
+      'The best way to reach out to me is by email. However, emails are usually never secure.',
+    contactNoteLine2:
+      "Please encrypt emails with my GPG Key if you're sending me something important and sensitive.",
   },
 
   /**
    * Primary vertical link list (styled after nawazdhandala.com).
-   * Uncomment or add LinkedIn, X/Twitter, GPG Key, etc. anytime.
    */
   links: [
     {
@@ -56,23 +61,23 @@ export const PORTFOLIO_CONFIG = {
       external: true,
     },
     {
+      label: 'Twitter',
+      url: 'https://x.com/Mahin556',
+      external: true,
+    },
+    {
+      label: 'LinkedIn',
+      url: 'https://www.linkedin.com/in/mahinraza/',
+      external: true,
+    },
+    {
       label: 'GitHub',
       url: 'https://github.com/Mahin556',
       external: true,
     },
-    // {
-    //   label: 'LinkedIn',
-    //   url: 'https://www.linkedin.com/in/your-handle',
-    //   external: true,
-    // },
-    // {
-    //   label: 'Twitter',
-    //   url: 'https://x.com/your-handle',
-    //   external: true,
-    // },
     {
-      label: 'RSS Feed',
-      url: 'https://blog.mahinraza.online/rss.xml',
+      label: 'GPG Key',
+      url: '/gpg.txt',
       external: true,
     },
     {

@@ -14,6 +14,9 @@ const terminalPayload = {
   shortBio: PORTFOLIO_CONFIG.person.shortBio,
   email: PORTFOLIO_CONFIG.person.email,
   githubUrl: PORTFOLIO_CONFIG.person.githubUrl,
+  linkedinUrl: PORTFOLIO_CONFIG.person.linkedinUrl,
+  twitterUrl: PORTFOLIO_CONFIG.person.twitterUrl,
+  gpgKeyUrl: PORTFOLIO_CONFIG.person.gpgKeyUrl,
   blogUrl: PORTFOLIO_CONFIG.blogUrl,
   projects: PORTFOLIO_CONFIG.projects.map((p) => ({
     title: p.title,
@@ -250,17 +253,32 @@ const terminalPayload = {
         appendEntry(
           cmd,
           '<div class="space-y-0.5">' +
-            '<div>Email  : <a href="mailto:' +
+            '<div>Email    : <a href="mailto:' +
             escapeHtml(terminalPayload.email) +
             '" class="text-teal-300 hover:underline">' +
             escapeHtml(terminalPayload.email) +
             '</a></div>' +
-            '<div>GitHub : <a href="' +
+            '<div>LinkedIn : <a href="' +
+            escapeHtml(terminalPayload.linkedinUrl) +
+            '" target="_blank" rel="noopener noreferrer" class="text-teal-300 hover:underline">' +
+            escapeHtml(terminalPayload.linkedinUrl) +
+            '</a></div>' +
+            '<div>Twitter  : <a href="' +
+            escapeHtml(terminalPayload.twitterUrl) +
+            '" target="_blank" rel="noopener noreferrer" class="text-teal-300 hover:underline">' +
+            escapeHtml(terminalPayload.twitterUrl) +
+            '</a></div>' +
+            '<div>GitHub   : <a href="' +
             escapeHtml(terminalPayload.githubUrl) +
             '" target="_blank" rel="noopener noreferrer" class="text-teal-300 hover:underline">' +
             escapeHtml(terminalPayload.githubUrl) +
             '</a></div>' +
-            '<div>Blog   : <a href="' +
+            '<div>GPG Key  : <a href="' +
+            escapeHtml(terminalPayload.gpgKeyUrl) +
+            '" target="_blank" rel="noopener noreferrer" class="text-teal-300 hover:underline">' +
+            escapeHtml(terminalPayload.gpgKeyUrl) +
+            '</a></div>' +
+            '<div>Blog     : <a href="' +
             escapeHtml(terminalPayload.blogUrl) +
             '" target="_blank" rel="noopener noreferrer" class="text-teal-300 hover:underline">' +
             escapeHtml(terminalPayload.blogUrl) +
