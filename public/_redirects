@@ -1,4 +1,6 @@
-# Optional Cloudflare Pages URL redirects
+# Cloudflare Pages URL redirects
+/projects / 301
+/projects/ / 301
 /blog https://blog.mahinraza.online 301
 /blogs https://blog.mahinraza.online 301
 /github https://github.com/Mahin556 302

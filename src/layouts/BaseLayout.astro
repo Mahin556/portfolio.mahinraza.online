@@ -1,8 +1,5 @@
 ---
 import '../styles/global.css';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
-import CommandPalette from '../components/CommandPalette.astro';
 import { PORTFOLIO_CONFIG } from '../data/portfolio';
 
 interface Props {
@@ -15,7 +12,7 @@ interface Props {
 
 const {
   title,
-  description = `${PORTFOLIO_CONFIG.person.shortBio}`,
+  description = PORTFOLIO_CONFIG.person.shortBio,
   ogImage = PORTFOLIO_CONFIG.defaultOgImage,
   canonicalPath,
   noindex = false,
@@ -113,9 +110,8 @@ const structuredData = {
     <!-- Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preconnect" href="https://avatars.githubusercontent.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
       rel="stylesheet"
     />
 
@@ -139,49 +135,64 @@ const structuredData = {
     <!-- JSON-LD Structured Data -->
     <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
   </head>
-  <body class="min-h-screen flex flex-col bg-[#f8fafc] text-slate-900 dark:bg-[#0b1120] dark:text-slate-100 antialiased selection:bg-teal-100 selection:text-teal-950 dark:selection:bg-teal-500/30 dark:selection:text-teal-100 transition-colors duration-200">
-    <a
-      href="#main-content"
-      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-teal-600 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg"
-    >
-      Skip to main content
-    </a>
-
-    <Header />
-
-    <main id="main-content" class="flex-1">
-      <slot />
-    </main>
-
-    <Footer />
-    <CommandPalette />
-
+  <body class="min-h-screen flex flex-col border-t-2 border-t-teal-600 dark:border-t-teal-500 bg-[#f8fafc] text-slate-900 dark:bg-[#0b1120] dark:text-slate-100 antialiased selection:bg-teal-100 selection:text-teal-950 dark:selection:bg-teal-500/30 dark:selection:text-teal-100 transition-colors duration-200">
+    <!-- Minimal Corner Theme Switcher -->
     <button
       type="button"
-      id="back-to-top"
-      class="back-to-top"
-      aria-label="Scroll back to top"
+      data-theme-toggle
+      aria-label="Switch to light theme"
+      title="Switch to light theme"
+      class="fixed top-4 right-4 sm:top-6 sm:right-6 z-30 inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200/90 dark:border-slate-800 bg-white/85 dark:bg-slate-900/80 text-slate-600 dark:text-slate-300 backdrop-blur-sm hover:border-teal-400 dark:hover:border-teal-500/60 hover:text-teal-700 dark:hover:text-teal-300 transition-colors"
     >
-      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+      <!-- Sun icon (shown in dark mode) -->
+      <svg class="hidden h-4 w-4 dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+      </svg>
+      <!-- Moon icon (shown in light mode) -->
+      <svg class="block h-4 w-4 dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
       </svg>
     </button>
 
+    <main id="main-content" class="flex-1 flex flex-col">
+      <slot />
+    </main>
+
     <script is:inline>
       (function () {
-        const backToTopBtn = document.getElementById('back-to-top');
-        if (!backToTopBtn) return;
+        const themeButtons = document.querySelectorAll('[data-theme-toggle]');
 
-        function onScroll() {
-          const scrollTop = window.scrollY || document.documentElement.scrollTop;
-          backToTopBtn.classList.toggle('visible', scrollTop > 480);
+        function syncThemeAria() {
+          const isDark = document.documentElement.classList.contains('dark');
+          const label = isDark ? 'Switch to light theme' : 'Switch to dark theme';
+          themeButtons.forEach(function (btn) {
+            btn.setAttribute('aria-label', label);
+            btn.setAttribute('title', label);
+          });
         }
 
-        window.addEventListener('scroll', onScroll, { passive: true });
-        onScroll();
+        syncThemeAria();
 
-        backToTopBtn.addEventListener('click', function () {
-          window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.__togglePortfolioTheme = function () {
+          const root = document.documentElement;
+          const nextIsDark = !root.classList.contains('dark');
+          root.classList.toggle('dark', nextIsDark);
+          root.style.colorScheme = nextIsDark ? 'dark' : 'light';
+          try {
+            localStorage.setItem('theme-preference', nextIsDark ? 'dark' : 'light');
+          } catch (_) {}
+          const metaTheme = document.getElementById('meta-theme-color');
+          if (metaTheme) {
+            metaTheme.setAttribute('content', nextIsDark ? '#0b1120' : '#0f766e');
+          }
+          syncThemeAria();
+          return nextIsDark ? 'dark' : 'light';
+        };
+
+        themeButtons.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            window.__togglePortfolioTheme();
+          });
         });
       })();
     </script>

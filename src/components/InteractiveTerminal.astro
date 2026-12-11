@@ -15,10 +15,11 @@ const terminalPayload = {
   email: PORTFOLIO_CONFIG.person.email,
   githubUrl: PORTFOLIO_CONFIG.person.githubUrl,
   blogUrl: PORTFOLIO_CONFIG.blogUrl,
-  projects: PORTFOLIO_CONFIG.projects.slice(0, 4).map((p) => ({
+  projects: PORTFOLIO_CONFIG.projects.map((p) => ({
     title: p.title,
     status: p.status,
     category: p.category,
+    url: p.url || PORTFOLIO_CONFIG.person.githubUrl,
   })),
   blogs: latestBlogs.slice(0, 3).map((b) => ({
     title: b.title,
@@ -27,7 +28,7 @@ const terminalPayload = {
 };
 ---
 
-<div class="rounded-xl border border-slate-800 bg-slate-950 text-slate-200 shadow-[0_12px_32px_rgba(15,23,42,0.14)] dark:shadow-[0_16px_40px_rgba(2,6,23,0.65)] overflow-hidden">
+<div class="rounded-xl border border-slate-800 bg-slate-950 text-slate-200 shadow-[0_12px_32px_rgba(15,23,42,0.14)] dark:shadow-[0_18px_44px_rgba(2,6,23,0.7)] overflow-hidden text-left">
   <!-- Terminal Window Bar -->
   <div class="flex items-center justify-between border-b border-slate-800 bg-slate-900/95 px-4 py-2.5">
     <div class="flex items-center gap-1.5" aria-hidden="true">
@@ -46,7 +47,7 @@ const terminalPayload = {
   <!-- Quick Preset Command Chips -->
   <div class="flex flex-wrap items-center gap-1.5 border-b border-slate-800/80 bg-slate-900/50 px-4 py-2">
     <span class="font-mono text-[10px] uppercase tracking-wider text-slate-500 mr-1">Run:</span>
-    {['whoami', 'skills', 'projects', 'blogs', 'contact', 'help', 'clear'].map((cmd) => (
+    {['whoami', 'skills', 'projects', 'blogs', 'contact', 'theme', 'help', 'clear'].map((cmd) => (
       <button
         type="button"
         data-term-cmd={cmd}
@@ -60,7 +61,7 @@ const terminalPayload = {
   <!-- Terminal Output Body -->
   <div
     id="hero-terminal-output"
-    class="terminal-scroll h-[305px] sm:h-[325px] overflow-y-auto px-4 py-3.5 font-mono text-xs leading-relaxed space-y-2.5"
+    class="terminal-scroll h-[300px] sm:h-[320px] overflow-y-auto px-4 py-3.5 font-mono text-xs leading-relaxed space-y-2.5"
     aria-live="polite"
   >
     <div>
@@ -107,6 +108,24 @@ const terminalPayload = {
     const formEl = document.getElementById('hero-terminal-form');
     const inputEl = document.getElementById('hero-terminal-input');
     if (!outputEl || !formEl || !inputEl) return;
+
+    let liveBlogs = Array.isArray(terminalPayload.blogs) ? terminalPayload.blogs.slice() : [];
+
+    // Progressively sync latest blog titles from blog.mahinraza.online
+    if (terminalPayload.blogUrl) {
+      fetch(terminalPayload.blogUrl + '/search-index.json', { headers: { Accept: 'application/json' } })
+        .then(function (res) {
+          return res.ok ? res.json() : null;
+        })
+        .then(function (posts) {
+          if (Array.isArray(posts) && posts.length > 0) {
+            liveBlogs = posts.slice(0, 3).map(function (p) {
+              return { title: p.title, slug: p.slug };
+            });
+          }
+        })
+        .catch(function () {});
+    }
 
     function escapeHtml(str) {
       return String(str)
@@ -188,9 +207,11 @@ const terminalPayload = {
             return (
               '<div><span class="text-teal-400">[' +
               (idx + 1) +
-              ']</span> <span class="text-slate-100">' +
+              ']</span> <a href="' +
+              escapeHtml(p.url) +
+              '" target="_blank" rel="noopener noreferrer" class="text-slate-100 hover:text-teal-300 hover:underline">' +
               escapeHtml(p.title) +
-              '</span> <span class="text-slate-500">(' +
+              '</a> <span class="text-slate-500">(' +
               escapeHtml(p.category) +
               ')</span></div>'
             );
@@ -200,13 +221,17 @@ const terminalPayload = {
           cmd,
           '<div class="space-y-1">' +
             rows +
-            '<div class="pt-1"><a href="/projects/" class="text-cyan-400 underline hover:text-cyan-300">&rarr; Open full /projects/ catalog</a></div></div>'
+            '<div class="pt-1"><a href="' +
+            escapeHtml(terminalPayload.githubUrl) +
+            '" target="_blank" rel="noopener noreferrer" class="text-cyan-400 underline hover:text-cyan-300">&rarr; View repositories on GitHub (@' +
+            escapeHtml(terminalPayload.username) +
+            ')</a></div></div>'
         );
         return;
       }
 
       if (lower === 'blogs' || lower === 'blog') {
-        const rows = terminalPayload.blogs
+        const rows = liveBlogs
           .map(function (b) {
             return (
               '<div>&bull; <a href="' +
@@ -281,6 +306,15 @@ const terminalPayload = {
         const cmd = btn.getAttribute('data-term-cmd') || '';
         executeCommand(cmd);
       });
+    });
+
+    document.addEventListener('keydown', function (e) {
+      const tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : '';
+      const isEditable = tag === 'input' || tag === 'textarea' || (e.target && e.target.isContentEditable);
+      if (e.key === '/' && !isEditable && !e.metaKey && !e.ctrlKey && !e.altKey) {
+        e.preventDefault();
+        inputEl.focus();
+      }
     });
   })();
 </script>
