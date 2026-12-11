@@ -25,30 +25,30 @@ const terminalPayload = {
 };
 ---
 
-<div class="rounded-xl border border-slate-800 bg-slate-950 text-slate-200 shadow-[0_12px_32px_rgba(15,23,42,0.14)] dark:shadow-[0_18px_44px_rgba(2,6,23,0.7)] overflow-hidden text-left">
+<div class="w-full max-w-full rounded-xl border border-slate-800 bg-slate-950 text-slate-200 shadow-[0_12px_32px_rgba(15,23,42,0.14)] dark:shadow-[0_18px_44px_rgba(2,6,23,0.7)] overflow-hidden text-left">
   <!-- Terminal Window Bar -->
-  <div class="flex items-center justify-between border-b border-slate-800 bg-slate-900/95 px-4 py-2.5">
-    <div class="flex items-center gap-1.5" aria-hidden="true">
+  <div class="flex items-center justify-between gap-2 border-b border-slate-800 bg-slate-900/95 px-3.5 sm:px-4 py-2.5">
+    <div class="flex shrink-0 items-center gap-1.5" aria-hidden="true">
       <span class="h-2.5 w-2.5 rounded-full bg-rose-500/80"></span>
       <span class="h-2.5 w-2.5 rounded-full bg-amber-400/80"></span>
       <span class="h-2.5 w-2.5 rounded-full bg-teal-400"></span>
     </div>
-    <div class="flex items-center gap-2 font-mono text-[11px] text-slate-400">
-      <span>mahin@cloud-node:~/portfolio</span>
-      <span class="hidden sm:inline-block rounded bg-teal-500/15 px-1.5 py-0.5 text-[10px] text-teal-300 border border-teal-500/30">
+    <div class="flex min-w-0 items-center gap-2 font-mono text-[10.5px] sm:text-[11px] text-slate-400">
+      <span class="truncate">mahin@cloud-node:~/portfolio</span>
+      <span class="hidden sm:inline-block shrink-0 rounded bg-teal-500/15 px-1.5 py-0.5 text-[10px] text-teal-300 border border-teal-500/30">
         zsh
       </span>
     </div>
   </div>
 
-  <!-- Quick Preset Command Chips -->
-  <div class="flex flex-wrap items-center gap-1.5 border-b border-slate-800/80 bg-slate-900/50 px-4 py-2">
-    <span class="font-mono text-[10px] uppercase tracking-wider text-slate-500 mr-1">Run:</span>
+  <!-- Quick Preset Command Chips (horizontally swipeable on mobile, wrapped on desktop) -->
+  <div class="no-scrollbar flex items-center gap-1.5 overflow-x-auto sm:flex-wrap border-b border-slate-800/80 bg-slate-900/50 px-3.5 sm:px-4 py-2">
+    <span class="shrink-0 font-mono text-[10px] uppercase tracking-wider text-slate-500 mr-0.5">Run:</span>
     {['whoami', 'skills', 'blogs', 'contact', 'theme', 'help', 'clear'].map((cmd) => (
       <button
         type="button"
         data-term-cmd={cmd}
-        class="rounded border border-slate-800 bg-slate-900 px-2 py-0.5 font-mono text-[11px] text-slate-300 hover:border-teal-500/50 hover:bg-teal-950/50 hover:text-teal-300 transition-colors"
+        class="shrink-0 rounded border border-slate-800 bg-slate-900 px-2.5 py-1 sm:px-2 sm:py-0.5 font-mono text-[11.5px] sm:text-[11px] text-slate-300 hover:border-teal-500/50 hover:bg-teal-950/50 hover:text-teal-300 active:bg-teal-950/70 active:text-teal-300 transition-colors"
       >
         {cmd}
       </button>
@@ -58,14 +58,14 @@ const terminalPayload = {
   <!-- Terminal Output Body -->
   <div
     id="hero-terminal-output"
-    class="terminal-scroll h-[300px] sm:h-[320px] overflow-y-auto px-4 py-3.5 font-mono text-xs leading-relaxed space-y-2.5"
+    class="terminal-scroll h-[235px] sm:h-[310px] overflow-y-auto overflow-x-hidden px-3.5 sm:px-4 py-3 sm:py-3.5 font-mono text-[11.5px] sm:text-xs leading-relaxed space-y-2.5"
     aria-live="polite"
   >
     <div>
-      <div class="text-slate-400">
+      <div class="text-slate-400 break-words">
         <span class="text-teal-400 font-semibold">mahin@cloud-node</span>:<span class="text-cyan-400">~</span>$ cat whoami.yaml
       </div>
-      <pre class="mt-1.5 whitespace-pre-wrap text-[11.5px] leading-relaxed text-slate-300"><span class="text-teal-400">apiVersion:</span> engineer.mahinraza.online/v1
+      <pre class="mt-1.5 whitespace-pre-wrap break-words text-[11px] sm:text-[11.5px] leading-relaxed text-slate-300"><span class="text-teal-400">apiVersion:</span> engineer.mahinraza.online/v1
 <span class="text-teal-400">kind:</span> CloudDevOpsProfile
 <span class="text-teal-400">metadata:</span>
   <span class="text-cyan-300">name:</span> Mahin Raza (@Mahin556)
@@ -76,25 +76,27 @@ const terminalPayload = {
   <span class="text-cyan-300">reliability:</span> [Prometheus, Grafana, OpenTelemetry, SLOs]
   <span class="text-cyan-300">blog:</span> https://blog.mahinraza.online
 <span class="text-teal-400">status:</span>
-  <span class="text-emerald-400">ready:</span> true  <span class="text-slate-500"># Type 'help' or click a command above</span></pre>
+  <span class="text-emerald-400">ready:</span> true  <span class="text-slate-500"># Tap a command above or type 'help'</span></pre>
     </div>
   </div>
 
-  <!-- Interactive Prompt Input -->
+  <!-- Interactive Prompt Input (16px on mobile prevents iOS Safari auto-zoom on focus) -->
   <form
     id="hero-terminal-form"
-    class="flex items-center gap-2 border-t border-slate-800/90 bg-slate-900/70 px-4 py-2.5 font-mono text-xs"
+    class="flex items-center gap-2 border-t border-slate-800/90 bg-slate-900/70 px-3.5 sm:px-4 py-2 sm:py-2.5 font-mono"
     autocomplete="off"
   >
-    <label for="hero-terminal-input" class="shrink-0 text-slate-400 select-none">
+    <label for="hero-terminal-input" class="shrink-0 text-xs text-slate-400 select-none">
       <span class="text-teal-400 font-semibold">mahin</span>:<span class="text-cyan-400">~</span>$
     </label>
     <input
       id="hero-terminal-input"
       type="text"
-      placeholder="type 'help', 'skills', 'blogs', 'contact'..."
-      class="w-full bg-transparent text-slate-100 placeholder:text-slate-600 focus:outline-none font-mono text-xs"
+      placeholder="type 'help', 'skills', 'blogs'..."
+      class="min-w-0 w-full bg-transparent text-[16px] sm:text-xs leading-normal text-slate-100 placeholder:text-slate-600 focus:outline-none font-mono"
       spellcheck="false"
+      autocapitalize="off"
+      autocorrect="off"
     />
   </form>
 </div>
@@ -135,10 +137,10 @@ const terminalPayload = {
     function appendEntry(cmd, htmlResponse) {
       const block = document.createElement('div');
       block.innerHTML =
-        '<div class="text-slate-400"><span class="text-teal-400 font-semibold">mahin@cloud-node</span>:<span class="text-cyan-400">~</span>$ ' +
+        '<div class="text-slate-400 break-words"><span class="text-teal-400 font-semibold">mahin@cloud-node</span>:<span class="text-cyan-400">~</span>$ ' +
         escapeHtml(cmd) +
         '</div>' +
-        '<div class="mt-1 text-[11.5px] text-slate-300 leading-relaxed">' +
+        '<div class="mt-1 text-[11px] sm:text-[11.5px] text-slate-300 leading-relaxed break-words">' +
         htmlResponse +
         '</div>';
       outputEl.appendChild(block);
@@ -159,12 +161,12 @@ const terminalPayload = {
         appendEntry(
           cmd,
           '<div class="space-y-0.5">' +
-            '<div><span class="text-teal-400">whoami</span>    &mdash; Engineer profile summary</div>' +
-            '<div><span class="text-teal-400">skills</span>    &mdash; Cloud, K8s, IaC &amp; SRE toolset</div>' +
-            '<div><span class="text-teal-400">blogs</span>     &mdash; Latest dispatches from blog.mahinraza.online</div>' +
-            '<div><span class="text-teal-400">contact</span>   &mdash; Email, GitHub &amp; links</div>' +
-            '<div><span class="text-teal-400">theme</span>     &mdash; Toggle dark / light mode</div>' +
-            '<div><span class="text-teal-400">clear</span>     &mdash; Clear terminal buffer</div>' +
+            '<div><span class="text-teal-400">whoami</span>   &mdash; Engineer profile summary</div>' +
+            '<div><span class="text-teal-400">skills</span>   &mdash; Cloud, K8s, IaC &amp; SRE toolset</div>' +
+            '<div><span class="text-teal-400">blogs</span>    &mdash; Latest dispatches from blog</div>' +
+            '<div><span class="text-teal-400">contact</span>  &mdash; Email, socials &amp; GPG key</div>' +
+            '<div><span class="text-teal-400">theme</span>    &mdash; Toggle dark / light mode</div>' +
+            '<div><span class="text-teal-400">clear</span>    &mdash; Clear terminal buffer</div>' +
           '</div>'
         );
         return;
@@ -188,11 +190,13 @@ const terminalPayload = {
       if (lower === 'skills' || lower === 'kubectl get skills') {
         appendEntry(
           cmd,
-          '<pre class="whitespace-pre-wrap text-[11px]"><span class="text-slate-400">DOMAIN          STACK                                     STATE</span>\n' +
+          '<div class="terminal-scroll overflow-x-auto pb-1">' +
+            '<pre class="whitespace-pre text-[10.5px] sm:text-[11px]"><span class="text-slate-400">DOMAIN          STACK                                     STATE</span>\n' +
             '<span class="text-teal-300">cloud-iac</span>       AWS, GCP, Terraform, Cloudflare, Vagrant  <span class="text-emerald-400">Ready</span>\n' +
             '<span class="text-teal-300">containers</span>      Kubernetes, Docker, Helm, Argo CD         <span class="text-emerald-400">Ready</span>\n' +
             '<span class="text-teal-300">observability</span>   Prometheus, Grafana, OpenTelemetry, SLOs  <span class="text-emerald-400">Ready</span>\n' +
-            '<span class="text-teal-300">automation</span>      GitHub Actions, Linux, Bash, Python, Go   <span class="text-emerald-400">Ready</span></pre>'
+            '<span class="text-teal-300">automation</span>      GitHub Actions, Linux, Bash, Python, Go   <span class="text-emerald-400">Ready</span></pre>' +
+          '</div>'
         );
         return;
       }
@@ -216,7 +220,7 @@ const terminalPayload = {
       if (lower === 'contact') {
         appendEntry(
           cmd,
-          '<div class="space-y-0.5">' +
+          '<div class="space-y-0.5 break-all sm:break-normal">' +
             '<div>Email    : <a href="mailto:' +
             escapeHtml(terminalPayload.email) +
             '" class="text-teal-300 hover:underline">' +

@@ -8,22 +8,22 @@ const latestBlogs = await loadLatestBlogs(3);
 ---
 
 <BaseLayout>
-  <section class="relative flex min-h-screen flex-col justify-center overflow-hidden bg-engineering-grid py-14 sm:py-16">
+  <section class="relative flex min-h-dvh-safe flex-col justify-center overflow-hidden bg-engineering-grid pt-14 pb-10 sm:py-16">
     <!-- Soft fade mask over dot-grid (preserving original Slate/Teal atmosphere) -->
     <div
       class="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/55 via-[#f8fafc]/85 to-[#f8fafc] dark:from-[#0b1120]/45 dark:via-[#0b1120]/85 dark:to-[#0b1120]"
       aria-hidden="true"
     ></div>
 
-    <div class="relative z-10 mx-auto w-full max-w-6xl px-6 sm:px-10 lg:px-12">
-      <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center lg:gap-12">
+    <div class="relative z-10 mx-auto w-full max-w-6xl px-5 sm:px-10 lg:px-12">
+      <div class="grid grid-cols-1 gap-8 sm:gap-11 lg:grid-cols-12 lg:items-center lg:gap-12">
         <!-- Left Column: Minimalist Nawaz-style Identity, Link Stack & Note -->
-        <div class="lg:col-span-6 lg:pl-4">
-          <header class="nawaz-fade-up">
-            <h1 class="font-display text-[2.35rem] sm:text-[2.75rem] font-semibold tracking-tight text-slate-900 dark:text-white leading-[1.15]">
+        <div class="min-w-0 lg:col-span-6 lg:pl-4">
+          <header class="nawaz-fade-up pr-11 sm:pr-0">
+            <h1 class="font-display text-[1.95rem] sm:text-[2.5rem] lg:text-[2.75rem] font-semibold tracking-tight text-slate-900 dark:text-white leading-[1.15]">
               {PORTFOLIO_CONFIG.person.name}
             </h1>
-            <p class="mt-2 text-lg sm:text-[1.25rem] font-light text-slate-500 dark:text-slate-400 leading-relaxed">
+            <p class="mt-1.5 sm:mt-2 text-[0.98rem] sm:text-[1.15rem] lg:text-[1.25rem] font-light text-slate-500 dark:text-slate-400 leading-relaxed break-words">
               {PORTFOLIO_CONFIG.person.taglinePrefix}{' '}
               <a
                 href={PORTFOLIO_CONFIG.person.taglineLinkUrl}
@@ -37,15 +37,15 @@ const latestBlogs = await loadLatestBlogs(3);
           </header>
 
           <!-- Bold Vertical Link Stack with Slide + Arrow Hover -->
-          <nav class="mt-8 sm:mt-10" aria-label="Primary links">
+          <nav class="mt-6 sm:mt-10 divide-y divide-slate-200/70 dark:divide-slate-800/75 md:divide-y-0" aria-label="Primary links">
             {PORTFOLIO_CONFIG.links.map((item) => (
               <a
                 href={item.url}
                 target={item.external ? '_blank' : undefined}
                 rel={item.external ? 'noopener noreferrer' : undefined}
-                class="nawaz-link text-slate-900 dark:text-white hover:text-teal-700 dark:hover:text-teal-400 focus:outline-none focus-visible:text-teal-700 dark:focus-visible:text-teal-400"
+                class="nawaz-link py-2.5 md:py-0 text-slate-900 dark:text-white hover:text-teal-700 dark:hover:text-teal-400 active:text-teal-700 dark:active:text-teal-400 focus:outline-none focus-visible:text-teal-700 dark:focus-visible:text-teal-400"
               >
-                <span class="nawaz-link-inner font-display text-[1.7rem] sm:text-[1.95rem] font-bold leading-[1.72] tracking-tight">
+                <span class="nawaz-link-inner font-display text-[1.35rem] sm:text-[1.75rem] lg:text-[1.95rem] font-bold leading-[1.4] md:leading-[1.72] tracking-tight">
                   <span>{item.label}</span>
 
                   <!-- Desktop Hover Arrow -->
@@ -61,7 +61,7 @@ const latestBlogs = await loadLatestBlogs(3);
 
                   <!-- Mobile Right Chevron -->
                   <span class="nawaz-link-chevron text-slate-400 dark:text-slate-500" aria-hidden="true">
-                    <svg class="h-4 w-2.5" viewBox="0 0 9 15" fill="none" stroke="currentColor" stroke-width="1.6">
+                    <svg class="h-3.5 w-2.5" viewBox="0 0 9 15" fill="none" stroke="currentColor" stroke-width="1.6">
                       <path transform="rotate(-45 5.036 12.157)" d="M10.071068 0.0710678L10.071068 10.0710678 0.071068 10.0710678" />
                     </svg>
                   </span>
@@ -71,13 +71,13 @@ const latestBlogs = await loadLatestBlogs(3);
           </nav>
 
           <!-- Minimalist Reach-Out Note & GPG Fingerprint (matching nawazdhandala.com) -->
-          <div class="mt-8 sm:mt-10 max-w-lg space-y-2.5 text-[13px] sm:text-[13.5px] leading-relaxed text-slate-600 dark:text-slate-400">
+          <div class="mt-6 sm:mt-10 max-w-lg space-y-2 text-[12.5px] sm:text-[13.5px] leading-relaxed text-slate-600 dark:text-slate-400">
             <p>
               {PORTFOLIO_CONFIG.person.contactNoteLine1}
-              <br />
+              <br class="hidden sm:inline" />{' '}
               {PORTFOLIO_CONFIG.person.contactNoteLine2}
             </p>
-            <p class="font-mono text-[11.5px] sm:text-xs text-slate-500 dark:text-slate-400">
+            <p class="font-mono text-[11px] sm:text-xs leading-relaxed text-slate-500 dark:text-slate-400 break-words">
               GPG Fingerprint:{' '}
               <span class="text-teal-700 dark:text-teal-400 select-all">
                 {PORTFOLIO_CONFIG.person.gpgFingerprint}
@@ -87,7 +87,7 @@ const latestBlogs = await loadLatestBlogs(3);
         </div>
 
         <!-- Right Column: Interactive DevOps Shell -->
-        <div class="lg:col-span-6">
+        <div class="min-w-0 w-full lg:col-span-6">
           <InteractiveTerminal latestBlogs={latestBlogs} />
         </div>
       </div>
