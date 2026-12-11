@@ -10,7 +10,7 @@ Designed as a cohesive companion to [`https://blog.mahinraza.online`](https://bl
 
 - **Minimalist Single-Screen Layout:** Clean typographic identity, bold vertical link list with smooth slide-and-arrow hover transitions (inspired by `nawazdhandala.com`), and direct contact note.
 - **Unified Brand & Theme System:** Preserves the Slate + Teal engineering aesthetic, typography (`Plus Jakarta Sans`, `Inter`, `JetBrains Mono`), and zero-FOUC Dark/Light theme toggle shared with `blog.mahinraza.online`.
-- **Interactive DevOps Terminal:** Browser-based shell (`mahin@cloud-node:~/portfolio`) supporting both one-click preset chips and typed commands (`whoami`, `skills`, `projects`, `blogs`, `contact`, `theme`, `help`, `clear`), plus `/` quick focus.
+- **Interactive DevOps Terminal:** Browser-based shell (`mahin@cloud-node:~/portfolio`) supporting both one-click preset chips and typed commands (`whoami`, `skills`, `blogs`, `contact`, `theme`, `help`, `clear`), plus `/` quick focus.
 - **Automatic Blog Sync (`blog.mahinraza.online`):** Pre-loads recent articles at build time (with offline fallback) and progressively refreshes the terminal's `blogs` feed in the browser whenever new articles go live.
 - **Full SEO & Structured Data:** Canonical URLs, OpenGraph & Twitter cards, `ProfilePage` + `Person` JSON-LD schema, `/sitemap-index.xml`, `robots.txt`, and Cloudflare Pages `_headers` & `_redirects`.
 
@@ -18,7 +18,7 @@ Designed as a cohesive companion to [`https://blog.mahinraza.online`](https://bl
 
 ## Customizing Content
 
-All profile details, primary links, terminal projects, and fallback blog entries live in a single strongly typed file:
+All profile details, primary links, and fallback blog entries live in a single strongly typed file:
 
 - [`src/data/portfolio.ts`](./src/data/portfolio.ts)
 

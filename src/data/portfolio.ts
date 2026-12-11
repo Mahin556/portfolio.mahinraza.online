@@ -4,14 +4,6 @@ export interface PrimaryLink {
   external?: boolean;
 }
 
-export interface PortfolioProject {
-  slug: string;
-  title: string;
-  category: 'Platform & Automation' | 'Kubernetes & Cloud' | 'Observability & SRE' | 'IaC & Security';
-  status: 'Production' | 'Open Source' | 'Blueprint';
-  url?: string;
-}
-
 export interface ExternalBlogPost {
   slug: string;
   title: string;
@@ -86,37 +78,6 @@ export const PORTFOLIO_CONFIG = {
       external: false,
     },
   ] as PrimaryLink[],
-
-  projects: [
-    {
-      slug: 'engineering-blog-platform',
-      title: 'Zero-Database Engineering Blog & GitOps Publishing Pipeline',
-      category: 'Platform & Automation',
-      status: 'Production',
-      url: 'https://blog.mahinraza.online',
-    },
-    {
-      slug: 'slo-regional-observability-alerting',
-      title: 'Multi-Region SLO, Seasonal Baseline & Queue-Age Alerting Suite',
-      category: 'Observability & SRE',
-      status: 'Blueprint',
-      url: 'https://blog.mahinraza.online/posts/2026-09-29-queue-backlog-batch-spikes-idle-consumers-alerting/',
-    },
-    {
-      slug: 'opentelemetry-context-sampling-lab',
-      title: 'OpenTelemetry Distributed Tracing & Context Propagation Lab',
-      category: 'Observability & SRE',
-      status: 'Blueprint',
-      url: 'https://blog.mahinraza.online/posts/2026-09-29-remote-parent-isrecording-false-sampling/',
-    },
-    {
-      slug: 'kubernetes-gitops-cluster-blueprint',
-      title: 'Cloud-Native Kubernetes & GitOps Delivery Environment',
-      category: 'Kubernetes & Cloud',
-      status: 'Blueprint',
-      url: 'https://github.com/Mahin556',
-    },
-  ] as PortfolioProject[],
 };
 
 export const FALLBACK_BLOG_POSTS: ExternalBlogPost[] = [
