@@ -30,12 +30,12 @@ export const PORTFOLIO_CONFIG = {
     taglineLinkUrl: 'https://blog.mahinraza.online',
     shortBio:
       "I'm a DevOps and Cloud Engineer who enjoys working with Linux, Kubernetes, and cloud technologies. I like building things, automating repetitive tasks, exploring new tools, and solving infrastructure problems.",
-    email: 'mahinraza556@gmail.com',
+    email: 'mahinraza317@gmail.com',
     githubUrl: 'https://github.com/Mahin556',
     linkedinUrl: 'https://www.linkedin.com/in/mahinraza/',
-    twitterUrl: 'https://x.com/Mahin556',
+    twitterUrl: 'https://x.com/mahinraza317',
     gpgKeyUrl: '/gpg.txt',
-    gpgFingerprint: 'A48D B491 89E7 0C4E 05D0  5B47 7F87 3ADD 759B B34F',
+    gpgFingerprint: '980D C3A9 640E C4E3 3611  AEB5 257B 2DEC 36F2 253E',
     avatarUrl: 'https://avatars.githubusercontent.com/Mahin556?s=240',
     contactNoteLine1:
       'The best way to reach out to me is by email. However, emails are usually never secure.',
@@ -54,7 +54,7 @@ export const PORTFOLIO_CONFIG = {
     },
     {
       label: 'Twitter',
-      url: 'https://x.com/Mahin556',
+      url: 'https://x.com/mahinraza317',
       external: true,
     },
     {
@@ -74,7 +74,7 @@ export const PORTFOLIO_CONFIG = {
     },
     {
       label: 'Email',
-      url: 'mailto:mahinraza556@gmail.com',
+      url: 'mailto:mahinraza317@gmail.com',
       external: false,
     },
   ] as PrimaryLink[],
